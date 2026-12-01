@@ -27,6 +27,7 @@ export default {
     { key: "outreach", href: "/student-outreach", label: "Students", mobile: "Student outreach" },
     { key: "casuals", href: "/casuals", label: "Casuals", mobile: "Casuals" },
     { key: "openhour", href: "/open-hour", label: "Open Hour", mobile: "Open Hour" },
+    { key: "special", href: "/special-events", label: "Special events", mobile: "Special events" },
   ],
 
   // The follow-along channels in the Connect block, after the WhatsApp tile.

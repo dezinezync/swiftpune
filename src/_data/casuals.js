@@ -1,20 +1,17 @@
-// Casuals — every monthly brunch, newest first, plus the annual WWDC
-// watch party.
+// Casuals — every monthly casual, newest first. (The WWDC watch party
+// lives in special.js, with the other special events.)
 //
-// TO ADD A CASUAL (C003, C004, …): drop its photos in
+// TO ADD A CASUAL (C005, C006, …): drop its photos in
 // assets/Events/Casuals/00N/ as 01/02/03, then add an entry to the TOP of
 // `events`. The first entry is featured on /casuals; the rest become
 // expanded rows in the casuals log. The homepage card follows.
-//
-// TO ADD A WATCH PARTY: add an entry to the TOP of `annual`. With two or
-// more, the older ones get a log of their own under the featured one.
 import { photos } from "../_lib/photos.js";
 import site from "./site.js";
 
+const C004 = photos("assets/Events/Casuals/004", "jpg");
 const C003 = photos("assets/Events/Casuals/003", "jpg");
 const C002 = photos("assets/Events/Casuals/002", "jpg");
 const C001 = photos("assets/Events/Casuals/001", "jpg");
-const WWDC26 = photos("assets/Events/watchparty/wwdc26", "jpg");
 
 export default {
   latestLabel: "latest casual",
@@ -25,13 +22,33 @@ export default {
     tagClass: "casual",
     media: "violet",
     title: "Brunch, once a month.",
-    desc: "No talks, no agenda. A long table at a Pune restaurant, plus the WWDC keynote on a big screen every June.",
+    desc: "No talks, no agenda. A long table somewhere in Pune, and the faces behind the names in the group chat.",
     unit: ["casual", "casuals"],
     cta: "Every casual",
     image: C003(1, "SwiftPune students around a long brunch table at Chirp, Pune"),
   },
 
   events: [
+    {
+      key: "C004",
+      name: "McDonald's, FC Road, Pune",
+      date: "2026-11-29",
+      title: 'Brunch at <span class="ink">McDonald\'s</span>.',
+      lead: `The fourth casual pulled up a long row of chairs at
+        McDonald's on FC Road: burgers, coffee, and talk about what
+        everyone is building.`,
+      facts: [
+        ["Where", "McDonald's, FC Road, Pune"],
+        ["When", "Sunday, November 29, 2026"],
+      ],
+      note: { href: site.whatsapp, label: "Hear about the next one on WhatsApp" },
+      photos: {
+        label: "C004 photos",
+        // focus: less ceiling, more people in the wide page-hero crop.
+        items: [C004(1, "The SwiftPune casual group at McDonald's on FC Road, Pune", { focus: "50% 72%" })],
+      },
+    },
+
     {
       key: "C003",
       name: "Chirp & TOIT, Pune",
@@ -102,31 +119,4 @@ export default {
       },
     },
   ],
-
-  annual: {
-    latestLabel: "latest night",
-    logLabel: "watch_parties.log",
-    events: [
-      {
-        key: "WWDC26",
-        name: "The Daily All Day, Pune",
-        date: "2026-06",
-        title: 'The community\'s first proper <span class="ink">party</span>.',
-        lead: `For WWDC26 we took over The Daily All Day in Pune, put the
-          keynote on the big screen, and spent the evening reacting to
-          every announcement in a room full of people who care as much
-          as you do.`,
-        facts: [
-          ["Where", "The Daily All Day, Pune"],
-          ["When", "Keynote night, June 2026"],
-          ["The vibe", "Keynote on the big screen, the whole community around it"],
-        ],
-        note: { href: site.whatsapp, label: "Catch the next one on WhatsApp" },
-        photos: {
-          label: "WWDC26 watch party photos",
-          items: [1, 2, 3].map((n) => WWDC26(n, `SwiftPune WWDC26 watch party at The Daily All Day — photo ${n}`)),
-        },
-      },
-    ],
-  },
 };

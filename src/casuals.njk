@@ -19,10 +19,10 @@ habits:
     title: Students welcome.
     text: Working developers, designers, students, the curious. You don't need to have come to a meetup first.
 ---
-{#- Casuals and watch parties live in src/_data/casuals.js — add them there. -#}
+{#- Casuals live in src/_data/casuals.js — add them there. The WWDC watch
+    party is on /special-events (src/_data/special.js). -#}
 {%- import "macros/events.njk" as ev with context %}
 {%- set latest = casuals.events[0] %}
-{%- set annual = casuals.annual %}
 {{ ev.hero(
   "// program.casuals",
   'No talks. Just <span class="ink">brunch</span>.',
@@ -34,7 +34,7 @@ habits:
   null,
   [
     { href: site.whatsapp, label: "Join the next one on WhatsApp", primary: true },
-    { href: "#wwdc", label: "The WWDC watch party", arrow: false }
+    { href: "/special-events", label: "The WWDC watch party", arrow: false }
   ]
 ) }}
 
@@ -63,30 +63,5 @@ habits:
 {{ ev.feature(latest, casuals.latestLabel) }}
 
 {{ ev.log(casuals.events, casuals.logLabel) }}
-        </div>
-      </section>
-
-      <!-- ===========================================================
-           Annual special — the WWDC watch party.
-           =========================================================== -->
-      <section class="section section--program section--casuals section--annual reveal" id="wwdc">
-        <div class="container">
-          <header class="section-head annual-head">
-            <p class="comment-eyebrow">// once_a_year</p>
-            <h2 class="display">
-              One night a year, we just <span class="ink">watch</span>.
-            </h2>
-            <p class="lead">
-              The one casual with a screen in it. Every June the community
-              gets in one room for the WWDC keynote and reacts to it
-              together, which is still the best way to watch it.
-            </p>
-          </header>
-
-{{ ev.feature(annual.events[0], annual.latestLabel, true, "h3") }}
-{%- if annual.events.length > 1 %}
-
-{{ ev.log(annual.events, annual.logLabel) }}
-{%- endif %}
         </div>
       </section>

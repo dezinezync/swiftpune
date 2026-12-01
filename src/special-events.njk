@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+permalink: special-events.html
+nav: special
+title: Special events — SwiftPune
+description: "SwiftPune special events: the WWDC keynote on a big screen every June, and the Pune community travelling together to conferences like Swift Bharat."
+ogImage: assets/Events/SwiftBharat2026/01.jpg
+habits:
+  - key: "// every_june"
+    title: The WWDC keynote, on a big screen.
+    text: Once a year the community takes over a place in Pune for the keynote and reacts to every announcement together.
+  - key: "// on_the_road"
+    title: Conferences, together.
+    text: When the Swift community gathers somewhere bigger, like Swift Bharat in Mumbai, a group from Pune goes along — and sometimes onto the stage.
+  - key: "// how_you_hear"
+    title: Watch the WhatsApp group.
+    text: Special events don't run on a schedule. Dates, places and who's travelling go up in the WhatsApp group first.
+---
+{#- Special events live in src/_data/special.js — add them there. -#}
+{%- import "macros/events.njk" as ev with context %}
+{%- set latest = special.events[0] %}
+{{ ev.hero(
+  "// program.special_events",
+  'Some days, we go <span class="ink">bigger</span>.',
+  "Most of SwiftPune runs on a rhythm: meetups, campus sessions, a
+            monthly brunch, an hour online. Special events are the days
+            outside it — the WWDC keynote on a big screen every June, and
+            turning up together when the Swift community gathers somewhere
+            else.",
+  latest.photos.items[0],
+  null,
+  [
+    { href: site.whatsapp, label: "Hear about the next one on WhatsApp", primary: true },
+    { href: "#events", label: "Every special event", arrow: false }
+  ]
+) }}
+
+      <!-- ===========================================================
+           What counts as a special event
+           =========================================================== -->
+      <section class="section section--program section--special reveal" id="how">
+        <div class="container">
+          <ul class="habits habits--three" aria-label="What counts as a special event">
+            {%- for h in habits %}
+            <li class="habits__item">
+              <p class="habits__key">{{ h.key }}</p>
+              <h2 class="habits__title">{{ h.title }}</h2>
+              <p class="habits__text">{{ h.text }}</p>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           Special events — the latest one, then every one.
+           =========================================================== -->
+      <section class="section section--program section--special reveal" id="events">
+        <div class="container">
+{{ ev.feature(latest, special.latestLabel) }}
+
+{{ ev.log(special.events, special.logLabel) }}
+        </div>
+      </section>
