@@ -55,7 +55,8 @@
       }
     });
 
-    const mq = window.matchMedia("(min-width: 821px)");
+    // Same breakpoint as the nav's media query in css/styles.css.
+    const mq = window.matchMedia("(min-width: 1041px)");
     mq.addEventListener("change", (e) => {
       if (e.matches) closeMenu();
     });

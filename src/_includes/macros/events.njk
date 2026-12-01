@@ -195,7 +195,7 @@
           </p>
           <div class="hero__cta">
             {%- for b in buttons %}
-            <a class="btn {{ 'btn--primary' if b.primary else 'btn--ghost' }}" href="{{ b.href }}"{% if not b.href.startsWith('#') and not b.href.startsWith('mailto') %} target="_blank" rel="noopener"{% endif %}>
+            <a class="btn {{ 'btn--primary' if b.primary else 'btn--ghost' }}" href="{{ b.href }}"{% if b.href.startsWith('http') %} target="_blank" rel="noopener"{% endif %}>
               <span>{{ b.label }}</span>
               {%- if b.arrow !== false %}
               {% arrow %}
@@ -206,7 +206,7 @@
         </div>
         <div class="page-hero__stage">
           <figure class="page-hero__media">
-            <img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(max-width: 1320px) 94vw, 1240px" alt="{{ alt or img.alt }}" fetchpriority="high" />
+            <img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(max-width: 1320px) 94vw, 1240px" alt="{{ alt or img.alt }}"{% if img.focus %} style="object-position: {{ img.focus }}"{% endif %} fetchpriority="high" />
           </figure>
         </div>
       </section>

@@ -7,13 +7,16 @@ description: SwiftPune is a Pune-grown community of Apple-platform engineers, de
 ogDescription: A Pune-grown community of Apple-platform engineers, designers, and students. Meetups, campus outreach, and community nights.
 ogAlt: SwiftPune — an Apple platforms community in Pune
 ---
-{#- Programme cards read from src/_data/{meetups,outreach,casuals,openhour}.js, so
-    counts and "latest" dates update when an event is added there. -#}
+{#- Programme cards read from src/_data/{meetups,outreach,casuals,openhour,special}.js,
+    so counts and "latest" dates update when an event is added there.
+    Special events sit apart from the four programmes, on a wide card of
+    their own under the row. -#}
 {%- set programmes = [
   { data: meetups, href: "/meetups" },
   { data: outreach, href: "/student-outreach" },
   { data: casuals, href: "/casuals" },
-  { data: openhour, href: "/open-hour" }
+  { data: openhour, href: "/open-hour" },
+  { data: special, href: "/special-events", wide: true }
 ] %}
 {%- set hosts = meetups.events | reverse %}
 {%- set countWord = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][hosts.length] or hosts.length %}
@@ -68,14 +71,16 @@ ogAlt: SwiftPune — an Apple platforms community in Pune
       </section>
 
       <!-- ===========================================================
-           Our work — the four programmes we run, on repeat.
+           Our work — the four programmes we run, on repeat, and the
+           special events outside them.
            -----------------------------------------------------------
            This row is deliberately FIXED at one card per
            programme, not one per event. Each card opens that
            programme's own page, where every event is logged, so the
            homepage never turns into a wall of tiles. The count and
            "latest" line on each card come from the programme's data
-           file, so adding an event there updates the card too.
+           file, so adding an event there updates the card too. Special
+           events take one wide card across the full row underneath.
            =========================================================== -->
       <section class="section section--work reveal" id="work">
         <div class="container">
@@ -89,7 +94,8 @@ ogAlt: SwiftPune — an Apple platforms community in Pune
               things we run on repeat, each with the full log of every
               one we've actually held. Talks for working developers,
               Swift taken onto campuses, a monthly brunch where nobody
-              gives a talk at all, and an online hour on one topic.
+              gives a talk at all, and an online hour on one topic. And
+              now and then, a special event.
             </p>
           </header>
 
@@ -97,10 +103,10 @@ ogAlt: SwiftPune — an Apple platforms community in Pune
             {%- for p in programmes %}
             {%- set c = p.data.card %}
             {%- set n = p.data.events.length %}
-            <article class="work-card work-card--tall reveal-up" style="--i:{{ loop.index0 }}">
+            <article class="work-card {{ 'work-card--wide' if p.wide else 'work-card--tall' }} reveal-up" style="--i:{{ loop.index0 }}">
               <a class="work-card__link" href="{{ p.href }}">
                 <span class="work-card__media work-card__media--{{ c.media }}">
-                  <img src="{{ c.image.src }}" srcset="{{ c.image.srcset }}" sizes="(max-width: 720px) 92vw, 360px" alt="{{ c.image.alt }}" loading="lazy" />
+                  <img src="{{ c.image.src }}" srcset="{{ c.image.srcset }}" sizes="{{ '(max-width: 720px) 92vw, (max-width: 1024px) 46vw, 720px' if p.wide else '(max-width: 720px) 92vw, 360px' }}" alt="{{ c.image.alt }}"{% if c.image.focus %} style="object-position: {{ c.image.focus }}"{% endif %} loading="lazy" />
                 </span>
                 <span class="work-card__body">
                   <span class="work-card__tag work-card__tag--{{ c.tagClass }}">{{ c.tag }}</span>
