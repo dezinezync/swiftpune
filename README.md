@@ -57,7 +57,7 @@ one. Both come from that programme's data file, newest first:
 | Swift Student Outreach | `src/_data/outreach.js` | `assets/Events/student-outreach/<campus-slug>/` |
 | Casuals | `src/_data/casuals.js` | `assets/Events/Casuals/00N/` |
 | Open Hour | `src/_data/openhour.js` | `assets/Events/OpenHour/00N/` |
-| Special events (WWDC watch party, conferences) | `src/_data/special.js` | `assets/Events/watchparty/<year>/`, or a folder named for the event, e.g. `assets/Events/SwiftBharat2026/` |
+| Special events (WWDC watch party, conferences, workshops) | `src/_data/special.js` | `assets/Events/watchparty/<year>/`, or a folder named for the event, e.g. `assets/Events/SwiftBharat2026/` |
 
 1. Drop up to three photos in that programme's folder as `01`, `02`, `03`,
    then size them. Originals cap at 1280px wide, with `-1024` and `-640`
