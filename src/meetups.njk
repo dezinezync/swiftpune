@@ -9,6 +9,7 @@ ogImage: assets/Events/S002/01.jpeg
 {#- Events live in src/_data/meetups.js — add a meetup there, not here. -#}
 {%- import "macros/events.njk" as ev with context %}
 {%- set latest = meetups.events[0] %}
+{% include "partials/banner.njk" %}
 {{ ev.hero(
   "// program.meetups",
   'Meetups, hosted by <span class="ink">Pune companies</span>.',

@@ -21,6 +21,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ assets: "assets", css: "css", js: "js" });
   eleventyConfig.ignores.add("**/.DS_Store");
 
+  // "2026-12-17" — the day the site was built, so dated content (the event
+  // banner) can drop off on its own once its day has passed.
+  eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().slice(0, 10));
+
   eleventyConfig.addShortcode("arrow", (kind, size, stroke) =>
     `<svg viewBox="0 0 24 24" width="${size || 18}" height="${size || 18}" fill="none" stroke="currentColor" stroke-width="${stroke || 2.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARROWS[kind] || ARROWS.out}"/></svg>`
   );

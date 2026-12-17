@@ -1,0 +1,41 @@
+{#- Event banner — S003, our first anniversary. The Luma link and the
+    last day it shows are in src/_data/site.js (`banner`); after that day
+    the next build leaves it out. The whole card opens Luma: the button's
+    ::after stretches over it, so the link's name stays "Register now"
+    rather than every word in the card. -#}
+{%- if site.banner and site.banner.until >= buildDate %}
+      <section class="banner" aria-labelledby="bannerTitle">
+        <div class="container">
+          <div class="banner__card">
+            <p class="banner__eyebrow">// S003 / meetup</p>
+            <h2 class="banner__title" id="bannerTitle">
+              <span>One year.</span>
+              <span>Together.</span>
+            </h2>
+            <p class="banner__text">
+              SwiftPune turns one, and we're marking it with our first
+              full-day meetup, hosted by MIT-WPU: talks, panels, a Swift
+              Student Challenge session, and a long lunch in between.
+            </p>
+            <div class="banner__facts">
+              <p><strong>Saturday, January 16, 2027</strong> 9:30 am – 4:30 pm</p>
+              <p><strong>MIT-WPU, Kothrud</strong> Swami Vivekanand Auditorium</p>
+            </div>
+            <a class="banner__cta" href="{{ site.banner.href }}" target="_blank" rel="noopener">
+              <span>Register now</span>
+              {% arrow "out", 16 %}
+            </a>
+            <span class="banner__art" aria-hidden="true">
+              <img
+                src="assets/Events/S003/anniversary-1.jpg"
+                srcset="assets/Events/S003/anniversary-1-440.jpg 440w, assets/Events/S003/anniversary-1.jpg 720w"
+                sizes="(max-width: 720px) 120px, 360px"
+                width="720"
+                height="1006"
+                alt=""
+              />
+            </span>
+          </div>
+        </div>
+      </section>
+{%- endif %}

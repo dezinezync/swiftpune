@@ -440,6 +440,142 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.95rem;
 }
 
+/* ---------- 5b. Event banner ------------------------------------------ */
+
+/* A dated announcement at the top of the homepage and /meetups (see
+   partials/banner.njk). It takes its plum and copper from the event's
+   own poster so the two read as one campaign. The plum is sampled from
+   the artwork, which lets the clipped "1" sit on the card with no edge. */
+.banner { padding-top: var(--s-4); }
+
+.banner__card {
+  --plum: #2A0A1C;
+  --cream: #FAF7F2;
+  --pad: clamp(1.5rem, 3.5vw, 3rem);
+  --radius: var(--r-xl);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eyebrow art"
+    "title   art"
+    "text    art"
+    "facts   art"
+    "cta     art";
+  align-content: start;
+  column-gap: var(--s-6);
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--plum);
+  color: rgba(250, 247, 242, 0.74);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.banner__eyebrow {
+  grid-area: eyebrow;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  color: var(--bubble-orange);
+  margin-bottom: var(--s-4);
+}
+
+.banner__title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.6vw + 0.5rem, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: var(--cream);
+  margin-bottom: var(--s-5);
+}
+.banner__title span { display: block; }
+
+.banner__text {
+  grid-area: text;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  max-width: 46ch;
+  text-wrap: pretty;
+  margin-bottom: var(--s-5);
+}
+
+.banner__facts {
+  grid-area: facts;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-7);
+  padding-top: var(--s-4);
+  margin-bottom: var(--s-5);
+  border-top: 1px dashed rgba(250, 247, 242, 0.2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.banner__facts strong {
+  display: block;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+/* The one link in the card. Its ::after covers the whole card, so a click
+   anywhere opens Luma. It never transforms: a transform would make the
+   button the ::after's containing block and shrink the hit area to it. */
+.banner__cta {
+  grid-area: cta;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--r-pill);
+  background: var(--cream);
+  color: var(--plum);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.banner__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  z-index: 2;
+}
+.banner__cta svg { transition: translate var(--dur-fast) var(--ease-out); }
+/* No focus ring here, by design: keyboard focus gets the hover state. */
+.banner__cta:hover,
+.banner__cta:focus-visible { background: #FFF; }
+.banner__cta:hover svg,
+.banner__cta:focus-visible svg { translate: 2px -2px; }
+.banner__cta:focus-visible { outline: none; box-shadow: none; }
+
+/* The clipped "1" stands on the card's bottom edge, flush to the right,
+   so its floor glow runs off the card rather than ending in a seam. Its
+   left edge, where the glow would show a step, fades into the plum. It
+   is sized by its column's width, never the card's height: a card made
+   taller by wrapping copy would otherwise widen it over the text. Above
+   it is open plum, which matches the top of the artwork. */
+.banner__art {
+  grid-area: art;
+  position: relative;
+  width: clamp(260px, 28vw, 360px);
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+}
+.banner__art img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%);
+          mask-image: linear-gradient(to right, transparent, #000 12%);
+}
+
 /* ---------- 6. Section frame ----------------------------------------- */
 
 .section {
@@ -2139,6 +2275,39 @@ html.js .reveal.is-visible .reveal-up {
   .hero__blob--accent { width: 380px; height: 380px; opacity: 0.08; }
   .hero__blob--teal { width: 240px; height: 240px; }
 
+  /* Event banner: the "1" moves up beside the headline, out of the
+     top-right corner, and the copy below it takes the full width. */
+  .banner { padding-top: var(--s-2); }
+  .banner__card {
+    grid-template-areas:
+      "eyebrow art"
+      "title   art"
+      "text    text"
+      "facts   facts"
+      "cta     cta";
+    column-gap: var(--s-3);
+    --radius: var(--r-lg);
+  }
+  .banner__title { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .banner__text { font-size: 1.02rem; }
+  .banner__art {
+    width: clamp(84px, 28vw, 120px);
+    min-height: 168px;
+    margin-bottom: 0;
+  }
+  /* Off the card's bottom edge now, so the floor glow fades out too. */
+  .banner__art img {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 12%),
+      linear-gradient(to top, transparent, #000 9%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(to right, transparent, #000 12%),
+      linear-gradient(to top, transparent, #000 9%);
+            mask-composite: intersect;
+  }
+  .banner__cta { justify-self: stretch; justify-content: center; }
+
   .section { padding: var(--s-9) 0; }
   .display { font-size: clamp(2rem, 8vw, 2.8rem); }
   .lead { font-size: 1.05rem; }
@@ -2226,7 +2395,8 @@ html.js .reveal.is-visible .reveal-up {
     transform: none;
     transition: none !important;
   }
-  .btn, .onboard__num, .crew__member, .work-card, .connect__link {
+  .btn, .onboard__num, .crew__member, .work-card, .connect__link,
+  .banner__cta, .banner__cta svg {
     transition: none !important;
   }
   /* Editions still expand — they just do it without the slide-in. */
