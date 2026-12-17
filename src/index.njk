@@ -20,6 +20,7 @@ ogAlt: SwiftPune — an Apple platforms community in Pune
 ] %}
 {%- set hosts = meetups.events | reverse %}
 {%- set countWord = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][hosts.length] or hosts.length %}
+{% include "partials/banner.njk" %}
       <!-- ===========================================================
            Hero — logo centerpiece + tech-coded headline + CTAs
            =========================================================== -->

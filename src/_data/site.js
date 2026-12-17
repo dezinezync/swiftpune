@@ -15,6 +15,14 @@ export default {
   // `ct=SwiftPuneWebsite` credits installs from this site in App Store Connect.
   communityTalks: "https://apps.apple.com/app/apple-store/id6755958142?pt=127439708&ct=SwiftPuneWebsite&mt=8",
 
+  // The event banner at the top of the homepage and /meetups
+  // (src/_includes/partials/banner.njk). It stops rendering on the first
+  // build after `until`, so a forgotten banner never outlives its event.
+  banner: {
+    href: "https://luma.com/56gkr21l",
+    until: "2027-01-16",
+  },
+
   forms: {
     pitchTalk: "https://forms.gle/r2qK6PbT3RxkErJm9",
     campus: "https://forms.gle/CeZP6YjRmobC9hE4A",
