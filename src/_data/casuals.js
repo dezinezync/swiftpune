@@ -1,13 +1,14 @@
 // Casuals — every monthly casual, newest first. (The WWDC watch party
 // lives in special.js, with the other special events.)
 //
-// TO ADD A CASUAL (C005, C006, …): drop its photos in
+// TO ADD A CASUAL (C006, C007, …): drop its photos in
 // assets/Events/Casuals/00N/ as 01/02/03, then add an entry to the TOP of
 // `events`. The first entry is featured on /casuals; the rest become
 // expanded rows in the casuals log. The homepage card follows.
 import { photos } from "../_lib/photos.js";
 import site from "./site.js";
 
+const C005 = photos("assets/Events/Casuals/005", "jpg");
 const C004 = photos("assets/Events/Casuals/004", "jpg");
 const C003 = photos("assets/Events/Casuals/003", "jpg");
 const C002 = photos("assets/Events/Casuals/002", "jpg");
@@ -29,6 +30,32 @@ export default {
   },
 
   events: [
+    {
+      key: "C005",
+      name: "Marz-O-Rin, Camp, Pune",
+      date: "2026-12-26",
+      title: 'Saturday morning at <span class="ink">Marz-O-Rin</span>.',
+      lead: `The last casual of 2026, at Marz-O-Rin cafe in Camp. We
+        shared a sneak peek at S003, our upcoming meetup, and it was
+        exciting to see more people joining in.`,
+      summary: `The last casual of 2026, at Marz-O-Rin cafe in Camp,
+        with a sneak peek at S003, the first anniversary meetup.`,
+      facts: [
+        ["Where", "Marz-O-Rin, Camp, Pune"],
+        ["When", "Saturday, December 26, 2026, 10 am to 12:30 pm"],
+      ],
+      note: { href: site.whatsapp, label: "Hear about the next one on WhatsApp" },
+      photos: {
+        label: "C005 photos",
+        // focus: less wall, more people in the wide page-hero crop.
+        items: [
+          C005(1, "The SwiftPune casual group at Marz-O-Rin cafe in Camp, Pune", { focus: "50% 78%" }),
+          C005(2, "A group selfie around a cafe table at Marz-O-Rin"),
+          C005(3, "Another table at Marz-O-Rin, with a fluffy soft toy in the middle"),
+        ],
+      },
+    },
+
     {
       key: "C004",
       name: "McDonald's, FC Road, Pune",
